@@ -24,6 +24,15 @@ const nextConfig = {
       },
     ],
   },
+  // QuoteMate's terms and privacy policy live on quotemateapp.au, which carries
+  // the New Zealand and United Kingdom sections. The App Store listing and
+  // older app builds still link here, so send them to the one current copy.
+  async redirects() {
+    return [
+      { source: '/projects/quotemate-privacy', destination: 'https://quotemateapp.au/privacy', permanent: false },
+      { source: '/projects/quotemate-terms', destination: 'https://quotemateapp.au/terms', permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
